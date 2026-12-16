@@ -28,7 +28,7 @@ import { db, BROKER } from "./firebase.js";
 import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const COPY={
- sale:["For sale","Available plots and properties. <b>Tap a listing for photos and details.</b>"],
+ sale:["For sale","Available plots and properties. Tap a listing for photos and details."],
  looking:["Looking for","Ready buyers who have asked us for these. Own something similar? Get in touch."],
  sold:["Deals completed this month","Recent sales closed by us."]};
 $("wa").href=`https://wa.me/${BROKER.whatsapp}`;$("call").href=`tel:${BROKER.phone}`;$("wa2").href=`https://wa.me/${BROKER.whatsapp}`;$("call2").href=`tel:${BROKER.phone}`;$("yr").textContent=new Date().getFullYear();
