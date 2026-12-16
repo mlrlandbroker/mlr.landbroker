@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nancy Land Links | Land & Property for Sale</title>
+<title>Nancy K. | Land & Property for Sale</title>
 <meta name="description" content="Verified land and property listings by Nancy, your trusted land broker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><div class="bar">
-  <a class="logo" href="#sale">Nancy Land Links<small>Land & property broker</small></a>
+  <a class="logo" href="#sale">Nancy K.<small>Land & property broker</small></a>
   <nav role="tablist" aria-label="Sections">
     <button role="tab" data-t="sale">For sale</button>
     <button role="tab" data-t="looking">Looking for</button>
@@ -16,7 +16,7 @@
   </nav></div></header>
 <section class="hero"><div>
   <h1>Land and properties, shown honestly.</h1>
-  <p>Browse plots, farmland and homes handled directly by Nancy. Call before you visit and we will arrange the site tour.</p>
+  <p>Browse plots, farmland and homes handled directly by Nancy. Call us for full details and we will also arrange the site tour.</p>
   <div class="contact"><a class="btn" id="wa" href="#">WhatsApp Nancy</a><a class="btn alt" id="call" href="#">Call now</a></div>
 </div></section>
 <main><h2 id="h"></h2><p class="sub" id="s"></p><div class="grid" id="grid"></div></main>
@@ -30,7 +30,7 @@ const $=id=>document.getElementById(id);
 const COPY={
  sale:["For sale","Available plots and properties. Tap a listing for photos and details."],
  looking:["Looking for","Buyers who have asked Nancy for these. Own something similar? Get in touch."],
- sold:["Deals completed this month","Recent sales closed through Nancy Land Links."]};
+ sold:["Deals completed this month","Recent sales closed by us."]};
 $("wa").href=`https://wa.me/${BROKER.whatsapp}`;$("call").href=`tel:${BROKER.phone}`;$("wa2").href=`https://wa.me/${BROKER.whatsapp}`;$("call2").href=`tel:${BROKER.phone}`;$("yr").textContent=new Date().getFullYear();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let data={},cur;
