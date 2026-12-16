@@ -30,7 +30,7 @@ const $=id=>document.getElementById(id);
 const COPY={
  sale:["For sale","Available plots and properties. Tap a listing for photos and details."],
  looking:["Looking for","Ready buyers who have asked us for these. Own something similar? Get in touch."],
- sold:["Deals completed this month","Recent sales closed through Nancy Land Links."]};
+ sold:["Deals completed this month","Recent sales closed by us."]};
 $("wa").href=`https://wa.me/${BROKER.whatsapp}`;$("call").href=`tel:${BROKER.phone}`;$("wa2").href=`https://wa.me/${BROKER.whatsapp}`;$("call2").href=`tel:${BROKER.phone}`;$("yr").textContent=new Date().getFullYear();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let data={},cur;
