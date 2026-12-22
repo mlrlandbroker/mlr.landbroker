@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc58a">
+<title>Nancy Land Links | Land & Property for Sale</title>
+<meta name="description" content="Land and property listings from Nancy, your friendly land broker. Follow @mlr.landbroker on Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="top">
+  <a class="brand" href="#sale"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span><b>Nancy Land Links</b><small>Land &amp; property broker</small></span></a>
+  <div class="ic"><a data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a data-call aria-label="Call Nancy"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a></div>
+</header>
+<section class="hero">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="hin"><span class="hi">Namaste, I'm Nancy</span><h1>Land and homes, with a warm hello.</h1>
+   <p class="lead">Browse plots, farmland and properties handled personally. Message me and I'll arrange your site visit.</p>
+   <div class="cta"><a class="btn wa" data-wa target="_blank" rel="noopener">WhatsApp Nancy</a><a class="btn ghost" data-ig target="_blank" rel="noopener">Instagram @mlr.landbroker</a></div></div>
+  <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" style="stroke:none"><path fill="#e8893f" d="M0 70Q80 20 170 55T400 40V120H0z"/><path fill="#c8501e" opacity=".92" d="M0 92Q100 52 200 82T400 70V120H0z"/><path fill="#fffaf3" d="M0 110Q120 84 230 102T400 98V120H0z"/></svg>
+</section>
+<nav class="tabs" role="tablist" aria-label="Sections"><span class="pill" id="pill"></span>
+  <button role="tab" data-t="sale">For Sale</button><button role="tab" data-t="looking">Looking For</button><button role="tab" data-t="sold">Deals Done</button></nav>
+<main><div id="hd"><h2 id="h"></h2><p class="sub" id="s"></p></div><div class="grid" id="grid"></div></main>
+<section class="about"><h2>Let's talk land</h2><p>Buying, selling or just curious? Nancy is happy to help. Message, call or follow along on Instagram.</p>
+  <div class="cta"><a class="btn wa" data-wa target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" data-call>Call Nancy</a><a class="btn ghost" data-ig target="_blank" rel="noopener">Instagram</a></div></section>
+<footer>&copy; <span id="yr"></span> Nancy Land Links. Details are shared in good faith; please verify documents before purchase.</footer>
+<div class="dock"><a class="btn wa" data-wa target="_blank" rel="noopener">WhatsApp</a><a class="btn pr" data-call>Call</a><a class="btn ig" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></div>
+<dialog id="dlg"><button class="x" aria-label="Close" onclick="dlg.close()"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="dl" id="dl"></div></dialog>
+<script type="module">
+import { db, BROKER } from "./firebase.js";
+import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const INSTAGRAM="https://www.instagram.com/mlr.landbroker/";
+const $=id=>document.getElementById(id);
+const COPY={sale:["For sale","Plots and properties available now. Tap any listing for photos and details."],looking:["Looking for","Buyers who have asked Nancy for these. Own something similar? Say hello."],sold:["Deals completed this month","Happy sales closed through Nancy Land Links."]};
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${BROKER.whatsapp}`);
+document.querySelectorAll("[data-call]").forEach(a=>a.href=`tel:${BROKER.phone}`);
+document.querySelectorAll("[data-ig]").forEach(a=>a.href=INSTAGRAM);
+$("yr").textContent=new Date().getFullYear();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let data={};
+async function load(t){
+  if(!data[t]){
+    try{
+      const snap=await getDocs(query(collection(db,"listings"),where("type","==",t)));
+      let l=snap.docs.map(d=>({id:d.id,...d.data()}));
+      if(t==="sold"){const m=new Date().toISOString().slice(0,7);l=l.filter(x=>(x.dealMonth||"")===m)}
+      data[t]=l.sort((a,b)=>(a.order??-(a.createdAt||0))-(b.order??-(b.createdAt||0)));
+    }catch(e){console.error(e);data[t]=null}
+  }
+  return data[t];
+}
+function movePill(){const b=document.querySelector(".tabs button[aria-selected=true]"),p=$("pill");if(!b)return;p.style.width=b.offsetWidth+"px";p.style.height=b.offsetHeight+"px";p.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+async function show(t){
+  if(!COPY[t])t="sale";
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));movePill();
+  $("h").textContent=COPY[t][0];$("s").textContent=COPY[t][1];$("hd").classList.remove("a");void $("hd").offsetWidth;$("hd").classList.add("a");
+  $("grid").innerHTML='<div class="sk"></div>'.repeat(3);
+  const l=await load(t);
+  if(l===null)return $("grid").innerHTML='<div class="empty">Listings could not be loaded. Please refresh or message Nancy.</div>';
+  if(!l.length)return $("grid").innerHTML='<div class="empty">Nothing here just yet. Message Nancy to ask about current options.</div>';
+  $("grid").innerHTML=l.map((x,n)=>`<article class="card" style="--i:${n}" tabindex="0" data-id="${x.id}">
+   <div class="im">${x.images?.[0]?`<img loading="lazy" src="${x.images[0]}" alt="${esc(x.title)}">`:""}
+   <span class="chip ${t}">${t==="sale"?"For sale":t==="sold"?"Deal completed":"Wanted"}</span>${x.video?'<span class="vb">&#9654; Video</span>':""}
+   ${x.price?`<span class="pr">${esc(x.price)}</span>`:""}</div>
+   <div class="cb"><h3>${esc(x.title)}</h3><p class="loc">${esc(x.location)}${x.area?" &middot; "+esc(x.area):""}</p><span class="more">View details &rarr;</span></div></article>`).join("");
+  document.querySelectorAll(".card").forEach(c=>{const o=()=>open(l.find(x=>x.id===c.dataset.id));c.onclick=o;c.onkeydown=e=>e.key==="Enter"&&o()});
+}
+const yt=u=>{const m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);return m&&m[1]};
+const ig=u=>{const m=String(u||"").match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/);return m&&[m[1]==="reels"?"reel":m[1],m[2]]};
+const isFile=u=>/\.(mp4|mov|webm|m4v)(\?|$)/i.test(u)||/res\.cloudinary\.com/.test(u);
+const vidHTML=(u,auto)=>{
+  const id=yt(u),g=ig(u);
+  if(id)return `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${id}?rel=0${auto?"&autoplay=1":""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Property video"></iframe>`;
+  if(g)return `<div class="igwrap"><iframe class="vid ig" src="https://www.instagram.com/${g[0]}/${g[1]}/embed" allowfullscreen scrolling="no" title="Instagram video"></iframe><a class="iglink" href="${esc(u)}" target="_blank" rel="noopener">Not loading? Open on Instagram</a></div>`;
+  if(isFile(u))return `<video class="vid" src="${esc(u)}" controls playsinline ${auto?"autoplay":""}></video>`;
+  return `<div class="igwrap"><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">Watch video</a></div>`;
+};
+function open(x){
+  const im=x.images||[],v=x.video,id=yt(v);
+  const tiles=im.map((s,n)=>`<img data-i="${n}" src="${s}" class="${n?"":"on"}" alt="Photo ${n+1}">`).join("")+(v?`<button class="vt ${im.length?"":"on"}" aria-label="Play video" style="${id?`background-image:url(https://img.youtube.com/vi/${id}/hqdefault.jpg)`:""}">&#9654; Video</button>`:"");
+  $("dl").innerHTML=`<div class="sc"><div class="stage" id="stage">${im[0]?`<img class="main" src="${im[0]}" alt="${esc(x.title)}">`:(v?vidHTML(v,false):"")}</div>
+  ${im.length+(v?1:0)>1?`<div class="thumbs">${tiles}</div>`:""}
+  <div class="t"><h2>${esc(x.title)}</h2><div class="meta">${esc(x.location)}${x.area?" &middot; "+esc(x.area):""}</div>
+  <div class="price">${esc(x.price||"Price on request")}</div><p>${esc(x.description)}</p></div></div>
+  <div class="act"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${BROKER.whatsapp}?text=${encodeURIComponent("Hi Nancy, I am interested in: "+x.title)}">WhatsApp Nancy</a><a class="btn pr" href="tel:${BROKER.phone}">Call Nancy</a></div>`;
+  const mark=t=>{document.querySelectorAll(".thumbs > *").forEach(o=>o.classList.remove("on"));t.classList.add("on")};
+  document.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>{$("stage").innerHTML=`<img class="main" src="${t.src}" alt="">`;mark(t)});
+  document.querySelectorAll(".vt").forEach(t=>t.onclick=()=>{$("stage").innerHTML=vidHTML(v,true);mark(t)});
+  $("dlg").showModal();
+}
+$("dlg").addEventListener("close",()=>{$("dl").innerHTML=""});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;window.scrollTo({top:document.querySelector(".tabs").offsetTop-8,behavior:"smooth"})});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"sale");
+addEventListener("resize",movePill);document.fonts?.ready.then(movePill);
+// gentle 3D tilt on cards (mouse only)
+const gr=$("grid");
+gr.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty("--ry",((x-.5)*10)+"deg");c.style.setProperty("--rx",((.5-y)*8)+"deg");c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+gr.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+</script></body></html>
